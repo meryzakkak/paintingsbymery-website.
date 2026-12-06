@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Book your discovery call · Mery Creative Journey</title>
+<meta name="description" content="Book a free 20–30 minute online discovery call with Mery Zakkak. Choose a time that feels right; you'll get an email confirmation and a calendar invitation with the video link.">
+<link rel="canonical" href="https://paintingsuae.com/discovery-call/book/">
+<meta name="theme-color" content="#0B7A76">
+<link rel="icon" href="../mcj-logo.png">
+<meta property="og:title" content="Book your free discovery call · Mery Creative Journey">
+<meta property="og:image" content="https://paintingsuae.com/images/48.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..700&family=Karla:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../dc.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../" target="_self" aria-label="Mery Creative Journey, back to the discovery call page">
+      <img src="../mcj-logo.png" alt="" width="50" height="50">
+      <span><b>Mery</b><small>Creative Journey</small></span>
+    </a>
+    <a class="btn ghost small" href="../" target="_self" style="margin-left:auto">Back to the page</a>
+  </div>
+</header>
+
+<main id="main" class="book">
+  <div class="wrap">
+    <aside class="summary">
+      <span class="eyebrow">Free discovery call</span>
+      <h1>A gentle first conversation</h1>
+      <ul>
+        <li>20–30 minutes</li>
+        <li>Online video call (Google Meet)</li>
+        <li>Free, no commitment</li>
+        <li>Nothing to prepare</li>
+      </ul>
+      <div class="chosen" id="chosen" hidden>
+        <small>Your time</small>
+        <b id="chosen-date"></b>
+        <span id="chosen-time"></span>
+      </div>
+      <p class="quote">"Make one mark today. Date it. Book your discovery call."</p>
+    </aside>
+
+    <div class="panel">
+      <ol class="progress" aria-label="Booking steps">
+        <li class="on" data-p="1"><b>1</b>Date &amp; time</li>
+        <li data-p="2"><b>2</b>Your details</li>
+        <li data-p="3"><b>3</b>A few questions</li>
+        <li data-p="4"><b>4</b>Review</li>
+      </ol>
+
+      <form id="book-form" novalidate>
+        <input type="hidden" name="slot" value="">
+        <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off"></label></p>
+
+        <!-- STEP 1: DATE & TIME -->
+        <div class="stage on" id="s1">
+          <span class="eyebrow">Step 1 of 4</span>
+          <h2>Choose a time that feels right</h2>
+          <p>Pick a highlighted day, then a time. Times are in UAE time (GST, UTC+4)<span id="tz-note"></span>.</p>
+          <div class="calendar" id="calendar" aria-live="polite">
+            <div class="cal-head">
+              <button type="button" class="cal-nav" id="prev" aria-label="Previous month">‹</button>
+              <b id="month-label"></b>
+              <button type="button" class="cal-nav" id="next" aria-label="Next month">›</button>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <p class="cal-status" id="cal-status">Loading available times…</p>
+          </div>
+          <div class="times" id="times" hidden>
+            <h3 id="times-label"></h3>
+            <div class="time-list" id="time-list"></div>
+          </div>
+          <p class="err" id="e1">Please choose a day and a time.</p>
+          <button class="btn sun" type="button" data-next="2">Continue</button>
+        </div>
+
+        <!-- STEP 2: DETAILS -->
+        <div class="stage" id="s2">
+          <span class="eyebrow">Step 2 of 4</span>
+          <h2>Your details</h2>
+          <p>So I can send your confirmation and video link.</p>
+          <div class="form">
+            <div class="row2">
+              <div class="field"><label for="b-name">Full name</label><input type="text" id="b-name" name="name" autocomplete="name" required></div>
+              <div class="field"><label for="b-email">Email</label><input type="email" id="b-email" name="email" autocomplete="email" required></div>
+            </div>
+            <div class="field">
+              <label for="b-phone">Phone number</label>
+              <div class="phone">
+                <select id="b-cc" name="country_code" aria-label="Country code">
+                  <optgroup label="Most used">
+                  <option value="+971" data-r="AE" selected>+971 · United Arab Emirates</option>
+                  <option value="+966" data-r="SA">+966 · Saudi Arabia</option>
+                  <option value="+974" data-r="QA">+974 · Qatar</option>
+                  <option value="+965" data-r="KW">+965 · Kuwait</option>
+                  <option value="+973" data-r="BH">+973 · Bahrain</option>
+                  <option value="+968" data-r="OM">+968 · Oman</option>
+                  <option value="+961" data-r="LB">+961 · Lebanon</option>
+                  <option value="+962" data-r="JO">+962 · Jordan</option>
+                  <option value="+20" data-r="EG">+20 · Egypt</option>
+                  <option value="+44" data-r="GB">+44 · United Kingdom</option>
+                  <option value="+1" data-r="US">+1 · United States</option>
+                  <option value="+33" data-r="FR">+33 · France</option>
+                  <option value="+91" data-r="IN">+91 · India</option>
+                  </optgroup>
+                  <optgroup label="All countries">
+                  <option value="+93" data-r="AF">+93 · Afghanistan</option>
+                  <option value="+355" data-r="AL">+355 · Albania</option>
+                  <option value="+213" data-r="DZ">+213 · Algeria</option>
+                  <option value="+1" data-r="AS">+1 · American Samoa</option>
+                  <option value="+376" data-r="AD">+376 · Andorra</option>
+                  <option value="+244" data-r="AO">+244 · Angola</option>
+                  <option value="+1" data-r="AI">+1 · Anguilla</option>
+                  <option value="+1" data-r="AG">+1 · Antigua and Barbuda</option>
+                  <option value="+54" data-r="AR">+54 · Argentina</option>
+                  <option value="+374" data-r="AM">+374 · Armenia</option>
+                  <option value="+297" data-r="AW">+297 · Aruba</option>
+                  <option value="+61" data-r="AU">+61 · Australia</option>
+                  <option value="+43" data-r="AT">+43 · Austria</option>
+                  <option value="+994" data-r="AZ">+994 · Azerbaijan</option>
+                  <option value="+1" data-r="BS">+1 · Bahamas</option>
+                  <option value="+973" data-r="BH">+973 · Bahrain</option>
+                  <option value="+880" data-r="BD">+880 · Bangladesh</option>
+                  <option value="+1" data-r="BB">+1 · Barbados</option>
+                  <option value="+375" data-r="BY">+375 · Belarus</option>
+                  <option value="+32" data-r="BE">+32 · Belgium</option>
+                  <option value="+501" data-r="BZ">+501 · Belize</option>
+                  <option value="+229" data-r="BJ">+229 · Benin</option>
+                  <option value="+1" data-r="BM">+1 · Bermuda</option>
+                  <option value="+975" data-r="BT">+975 · Bhutan</option>
+                  <option value="+591" data-r="BO">+591 · Bolivia</option>
+                  <option value="+599" data-r="BQ">+599 · Bonaire, Sint Eustatius and Saba</option>
+                  <option value="+387" data-r="BA">+387 · Bosnia and Herzegovina</option>
+                  <option value="+267" data-r="BW">+267 · Botswana</option>
+                  <option value="+55" data-r="BR">+55 · Brazil</option>
+                  <option value="+246" data-r="IO">+246 · British Indian Ocean Territory</option>
+                  <option value="+673" data-r="BN">+673 · Brunei Darussalam</option>
+                  <option value="+359" data-r="BG">+359 · Bulgaria</option>
+                  <option value="+226" data-r="BF">+226 · Burkina Faso</option>
+                  <option value="+257" data-r="BI">+257 · Burundi</option>
+                  <option value="+238" data-r="CV">+238 · Cabo Verde</option>
+                  <option value="+855" data-r="KH">+855 · Cambodia</option>
+                  <option value="+237" data-r="CM">+237 · Cameroon</option>
+                  <option value="+1" data-r="CA">+1 · Canada</option>
+                  <option value="+1" data-r="KY">+1 · Cayman Islands</option>
+                  <option value="+236" data-r="CF">+236 · Central African Republic</option>
+                  <option value="+235" data-r="TD">+235 · Chad</option>
+                  <option value="+56" data-r="CL">+56 · Chile</option>
+                  <option value="+86" data-r="CN">+86 · China</option>
+                  <option value="+61" data-r="CX">+61 · Christmas Island</option>
+                  <option value="+61" data-r="CC">+61 · Cocos (Keeling) Islands</option>
+                  <option value="+57" data-r="CO">+57 · Colombia</option>
+                  <option value="+269" data-r="KM">+269 · Comoros</option>
+                  <option value="+242" data-r="CG">+242 · Congo</option>
+                  <option value="+682" data-r="CK">+682 · Cook Islands</option>
+                  <option value="+506" data-r="CR">+506 · Costa Rica</option>
+                  <option value="+385" data-r="HR">+385 · Croatia</option>
+                  <option value="+53" data-r="CU">+53 · Cuba</option>
+                  <option value="+599" data-r="CW">+599 · Curaçao</option>
+                  <option value="+357" data-r="CY">+357 · Cyprus</option>
+                  <option value="+420" data-r="CZ">+420 · Czechia</option>
+                  <option value="+225" data-r="CI">+225 · Côte d&#x27;Ivoire</option>
+                  <option value="+243" data-r="CD">+243 · DR Congo</option>
+                  <option value="+45" data-r="DK">+45 · Denmark</option>
+                  <option value="+253" data-r="DJ">+253 · Djibouti</option>
+                  <option value="+1" data-r="DM">+1 · Dominica</option>
+                  <option value="+1" data-r="DO">+1 · Dominican Republic</option>
+                  <option value="+593" data-r="EC">+593 · Ecuador</option>
+                  <option value="+20" data-r="EG">+20 · Egypt</option>
+                  <option value="+503" data-r="SV">+503 · El Salvador</option>
+                  <option value="+240" data-r="GQ">+240 · Equatorial Guinea</option>
+                  <option value="+291" data-r="ER">+291 · Eritrea</option>
+                  <option value="+372" data-r="EE">+372 · Estonia</option>
+                  <option value="+268" data-r="SZ">+268 · Eswatini</option>
+                  <option value="+251" data-r="ET">+251 · Ethiopia</option>
+                  <option value="+500" data-r="FK">+500 · Falkland Islands (Malvinas)</option>
+                  <option value="+298" data-r="FO">+298 · Faroe Islands</option>
+                  <option value="+679" data-r="FJ">+679 · Fiji</option>
+                  <option value="+358" data-r="FI">+358 · Finland</option>
+                  <option value="+33" data-r="FR">+33 · France</option>
+                  <option value="+594" data-r="GF">+594 · French Guiana</option>
+                  <option value="+689" data-r="PF">+689 · French Polynesia</option>
+                  <option value="+241" data-r="GA">+241 · Gabon</option>
+                  <option value="+220" data-r="GM">+220 · Gambia</option>
+                  <option value="+995" data-r="GE">+995 · Georgia</option>
+                  <option value="+49" data-r="DE">+49 · Germany</option>
+                  <option value="+233" data-r="GH">+233 · Ghana</option>
+                  <option value="+350" data-r="GI">+350 · Gibraltar</option>
+                  <option value="+30" data-r="GR">+30 · Greece</option>
+                  <option value="+299" data-r="GL">+299 · Greenland</option>
+                  <option value="+1" data-r="GD">+1 · Grenada</option>
+                  <option value="+590" data-r="GP">+590 · Guadeloupe</option>
+                  <option value="+1" data-r="GU">+1 · Guam</option>
+                  <option value="+502" data-r="GT">+502 · Guatemala</option>
+                  <option value="+44" data-r="GG">+44 · Guernsey</option>
+                  <option value="+224" data-r="GN">+224 · Guinea</option>
+                  <option value="+245" data-r="GW">+245 · Guinea-Bissau</option>
+                  <option value="+592" data-r="GY">+592 · Guyana</option>
+                  <option value="+509" data-r="HT">+509 · Haiti</option>
+                  <option value="+39" data-r="VA">+39 · Holy See (Vatican City State)</option>
+                  <option value="+504" data-r="HN">+504 · Honduras</option>
+                  <option value="+852" data-r="HK">+852 · Hong Kong</option>
+                  <option value="+36" data-r="HU">+36 · Hungary</option>
+                  <option value="+354" data-r="IS">+354 · Iceland</option>
+                  <option value="+91" data-r="IN">+91 · India</option>
+                  <option value="+62" data-r="ID">+62 · Indonesia</option>
+                  <option value="+98" data-r="IR">+98 · Iran</option>
+                  <option value="+964" data-r="IQ">+964 · Iraq</option>
+                  <option value="+353" data-r="IE">+353 · Ireland</option>
+                  <option value="+44" data-r="IM">+44 · Isle of Man</option>
+                  <option value="+972" data-r="IL">+972 · Israel</option>
+                  <option value="+39" data-r="IT">+39 · Italy</option>
+                  <option value="+1" data-r="JM">+1 · Jamaica</option>
+                  <option value="+81" data-r="JP">+81 · Japan</option>
+                  <option value="+44" data-r="JE">+44 · Jersey</option>
+                  <option value="+962" data-r="JO">+962 · Jordan</option>
+                  <option value="+7" data-r="KZ">+7 · Kazakhstan</option>
+                  <option value="+254" data-r="KE">+254 · Kenya</option>
+                  <option value="+686" data-r="KI">+686 · Kiribati</option>
+                  <option value="+965" data-r="KW">+965 · Kuwait</option>
+                  <option value="+996" data-r="KG">+996 · Kyrgyzstan</option>
+                  <option value="+856" data-r="LA">+856 · Laos</option>
+                  <option value="+371" data-r="LV">+371 · Latvia</option>
+                  <option value="+961" data-r="LB">+961 · Lebanon</option>
+                  <option value="+266" data-r="LS">+266 · Lesotho</option>
+                  <option value="+231" data-r="LR">+231 · Liberia</option>
+                  <option value="+218" data-r="LY">+218 · Libya</option>
+                  <option value="+423" data-r="LI">+423 · Liechtenstein</option>
+                  <option value="+370" data-r="LT">+370 · Lithuania</option>
+                  <option value="+352" data-r="LU">+352 · Luxembourg</option>
+                  <option value="+853" data-r="MO">+853 · Macao</option>
+                  <option value="+261" data-r="MG">+261 · Madagascar</option>
+                  <option value="+265" data-r="MW">+265 · Malawi</option>
+                  <option value="+60" data-r="MY">+60 · Malaysia</option>
+                  <option value="+960" data-r="MV">+960 · Maldives</option>
+                  <option value="+223" data-r="ML">+223 · Mali</option>
+                  <option value="+356" data-r="MT">+356 · Malta</option>
+                  <option value="+692" data-r="MH">+692 · Marshall Islands</option>
+                  <option value="+596" data-r="MQ">+596 · Martinique</option>
+                  <option value="+222" data-r="MR">+222 · Mauritania</option>
+                  <option value="+230" data-r="MU">+230 · Mauritius</option>
+                  <option value="+262" data-r="YT">+262 · Mayotte</option>
+                  <option value="+52" data-r="MX">+52 · Mexico</option>
+                  <option value="+691" data-r="FM">+691 · Micronesia</option>
+                  <option value="+373" data-r="MD">+373 · Moldova</option>
+                  <option value="+377" data-r="MC">+377 · Monaco</option>
+                  <option value="+976" data-r="MN">+976 · Mongolia</option>
+                  <option value="+382" data-r="ME">+382 · Montenegro</option>
+                  <option value="+1" data-r="MS">+1 · Montserrat</option>
+                  <option value="+212" data-r="MA">+212 · Morocco</option>
+                  <option value="+258" data-r="MZ">+258 · Mozambique</option>
+                  <option value="+95" data-r="MM">+95 · Myanmar</option>
+                  <option value="+264" data-r="NA">+264 · Namibia</option>
+                  <option value="+674" data-r="NR">+674 · Nauru</option>
+                  <option value="+977" data-r="NP">+977 · Nepal</option>
+                  <option value="+31" data-r="NL">+31 · Netherlands</option>
+                  <option value="+687" data-r="NC">+687 · New Caledonia</option>
+                  <option value="+64" data-r="NZ">+64 · New Zealand</option>
+                  <option value="+505" data-r="NI">+505 · Nicaragua</option>
+                  <option value="+227" data-r="NE">+227 · Niger</option>
+                  <option value="+234" data-r="NG">+234 · Nigeria</option>
+                  <option value="+683" data-r="NU">+683 · Niue</option>
+                  <option value="+672" data-r="NF">+672 · Norfolk Island</option>
+                  <option value="+850" data-r="KP">+850 · North Korea</option>
+                  <option value="+389" data-r="MK">+389 · North Macedonia</option>
+                  <option value="+1" data-r="MP">+1 · Northern Mariana Islands</option>
+                  <option value="+47" data-r="NO">+47 · Norway</option>
+                  <option value="+968" data-r="OM">+968 · Oman</option>
+                  <option value="+92" data-r="PK">+92 · Pakistan</option>
+                  <option value="+680" data-r="PW">+680 · Palau</option>
+                  <option value="+970" data-r="PS">+970 · Palestine</option>
+                  <option value="+507" data-r="PA">+507 · Panama</option>
+                  <option value="+675" data-r="PG">+675 · Papua New Guinea</option>
+                  <option value="+595" data-r="PY">+595 · Paraguay</option>
+                  <option value="+51" data-r="PE">+51 · Peru</option>
+                  <option value="+63" data-r="PH">+63 · Philippines</option>
+                  <option value="+48" data-r="PL">+48 · Poland</option>
+                  <option value="+351" data-r="PT">+351 · Portugal</option>
+                  <option value="+1" data-r="PR">+1 · Puerto Rico</option>
+                  <option value="+974" data-r="QA">+974 · Qatar</option>
+                  <option value="+40" data-r="RO">+40 · Romania</option>
+                  <option value="+7" data-r="RU">+7 · Russia</option>
+                  <option value="+250" data-r="RW">+250 · Rwanda</option>
+                  <option value="+262" data-r="RE">+262 · Réunion</option>
+                  <option value="+590" data-r="BL">+590 · Saint Barthélemy</option>
+                  <option value="+290" data-r="SH">+290 · Saint Helena, Ascension and Tristan da Cunha</option>
+                  <option value="+1" data-r="KN">+1 · Saint Kitts and Nevis</option>
+                  <option value="+1" data-r="LC">+1 · Saint Lucia</option>
+                  <option value="+590" data-r="MF">+590 · Saint Martin (French part)</option>
+                  <option value="+508" data-r="PM">+508 · Saint Pierre and Miquelon</option>
+                  <option value="+1" data-r="VC">+1 · Saint Vincent and the Grenadines</option>
+                  <option value="+685" data-r="WS">+685 · Samoa</option>
+                  <option value="+378" data-r="SM">+378 · San Marino</option>
+                  <option value="+239" data-r="ST">+239 · Sao Tome and Principe</option>
+                  <option value="+966" data-r="SA">+966 · Saudi Arabia</option>
+                  <option value="+221" data-r="SN">+221 · Senegal</option>
+                  <option value="+381" data-r="RS">+381 · Serbia</option>
+                  <option value="+248" data-r="SC">+248 · Seychelles</option>
+                  <option value="+232" data-r="SL">+232 · Sierra Leone</option>
+                  <option value="+65" data-r="SG">+65 · Singapore</option>
+                  <option value="+1" data-r="SX">+1 · Sint Maarten (Dutch part)</option>
+                  <option value="+421" data-r="SK">+421 · Slovakia</option>
+                  <option value="+386" data-r="SI">+386 · Slovenia</option>
+                  <option value="+677" data-r="SB">+677 · Solomon Islands</option>
+                  <option value="+252" data-r="SO">+252 · Somalia</option>
+                  <option value="+27" data-r="ZA">+27 · South Africa</option>
+                  <option value="+82" data-r="KR">+82 · South Korea</option>
+                  <option value="+211" data-r="SS">+211 · South Sudan</option>
+                  <option value="+34" data-r="ES">+34 · Spain</option>
+                  <option value="+94" data-r="LK">+94 · Sri Lanka</option>
+                  <option value="+249" data-r="SD">+249 · Sudan</option>
+                  <option value="+597" data-r="SR">+597 · Suriname</option>
+                  <option value="+47" data-r="SJ">+47 · Svalbard and Jan Mayen</option>
+                  <option value="+46" data-r="SE">+46 · Sweden</option>
+                  <option value="+41" data-r="CH">+41 · Switzerland</option>
+                  <option value="+963" data-r="SY">+963 · Syria</option>
+                  <option value="+886" data-r="TW">+886 · Taiwan</option>
+                  <option value="+992" data-r="TJ">+992 · Tajikistan</option>
+                  <option value="+255" data-r="TZ">+255 · Tanzania</option>
+                  <option value="+66" data-r="TH">+66 · Thailand</option>
+                  <option value="+670" data-r="TL">+670 · Timor-Leste</option>
+                  <option value="+228" data-r="TG">+228 · Togo</option>
+                  <option value="+690" data-r="TK">+690 · Tokelau</option>
+                  <option value="+676" data-r="TO">+676 · Tonga</option>
+                  <option value="+1" data-r="TT">+1 · Trinidad and Tobago</option>
+                  <option value="+216" data-r="TN">+216 · Tunisia</option>
+                  <option value="+993" data-r="TM">+993 · Turkmenistan</option>
+                  <option value="+1" data-r="TC">+1 · Turks and Caicos Islands</option>
+                  <option value="+688" data-r="TV">+688 · Tuvalu</option>
+                  <option value="+90" data-r="TR">+90 · Türkiye</option>
+                  <option value="+256" data-r="UG">+256 · Uganda</option>
+                  <option value="+380" data-r="UA">+380 · Ukraine</option>
+                  <option value="+971" data-r="AE">+971 · United Arab Emirates</option>
+                  <option value="+44" data-r="GB">+44 · United Kingdom</option>
+                  <option value="+1" data-r="US">+1 · United States</option>
+                  <option value="+598" data-r="UY">+598 · Uruguay</option>
+                  <option value="+998" data-r="UZ">+998 · Uzbekistan</option>
+                  <option value="+678" data-r="VU">+678 · Vanuatu</option>
+                  <option value="+58" data-r="VE">+58 · Venezuela</option>
+                  <option value="+84" data-r="VN">+84 · Vietnam</option>
+                  <option value="+1" data-r="VG">+1 · Virgin Islands, British</option>
+                  <option value="+1" data-r="VI">+1 · Virgin Islands, U.S.</option>
+                  <option value="+681" data-r="WF">+681 · Wallis and Futuna</option>
+                  <option value="+212" data-r="EH">+212 · Western Sahara</option>
+                  <option value="+967" data-r="YE">+967 · Yemen</option>
+                  <option value="+260" data-r="ZM">+260 · Zambia</option>
+                  <option value="+263" data-r="ZW">+263 · Zimbabwe</option>
+                  <option value="+358" data-r="AX">+358 · Åland Islands</option>
+                  </optgroup>
+                </select>
+                <input type="tel" id="b-phone" name="phone" autocomplete="tel-national" inputmode="tel" placeholder="50 123 4567" required>
+              </div>
+            </div>
+            <div class="field"><label for="b-country">Where are you based? <span class="hint">City and country</span></label><input type="text" id="b-country" name="location" placeholder="e.g. Abu Dhabi, UAE"></div>
+          </div>
+          <p class="err" id="e2">Please add your name, a valid email and your phone number.</p>
+          <div class="nav-row"><button class="back" type="button" data-prev="1">Back</button><button class="btn sun" type="button" data-next="3">Continue</button></div>
+        </div>
+
+        <!-- STEP 3: QUESTIONS -->
+        <div class="stage" id="s3">
+          <span class="eyebrow">Step 3 of 4</span>
+          <h2>A few gentle questions</h2>
+          <p>Share only what feels comfortable. It helps me prepare so our time is all about you.</p>
+          <div class="form">
+            <div class="field"><label for="b-why">What's bringing you here right now? <span class="hint">A word, a feeling or a few lines.</span></label><textarea id="b-why" name="what_brings_you" maxlength="2000"></textarea></div>
+            <fieldset class="field">
+              <legend>What would you love to feel more of? <span class="hint">Choose any.</span></legend>
+              <div class="pick">
+                <label><input type="checkbox" name="feel_more" value="Calm"><span>Calm</span></label>
+                <label><input type="checkbox" name="feel_more" value="Connected to myself"><span>Connected to myself</span></label>
+                <label><input type="checkbox" name="feel_more" value="Creative"><span>Creative</span></label>
+                <label><input type="checkbox" name="feel_more" value="Lighter"><span>Lighter</span></label>
+                <label><input type="checkbox" name="feel_more" value="Clarity"><span>Clarity</span></label>
+                <label><input type="checkbox" name="feel_more" value="Confidence"><span>Confidence</span></label>
+              </div>
+            </fieldset>
+            <fieldset class="field">
+              <legend>Your creative experience</legend>
+              <div class="pick">
+                <label><input type="radio" name="experience" value="None at all"><span>None at all</span></label>
+                <label><input type="radio" name="experience" value="A little, long ago"><span>A little, long ago</span></label>
+                <label><input type="radio" name="experience" value="I create sometimes"><span>I create sometimes</span></label>
+                <label><input type="radio" name="experience" value="I create often"><span>I create often</span></label>
+              </div>
+            </fieldset>
+            <div class="field">
+              <label for="b-heard">How did you find me?</label>
+              <select id="b-heard" name="heard_from">
+                <option value="">Choose one</option>
+                <option>Instagram</option><option>TikTok</option><option>Facebook</option><option>YouTube</option>
+                <option>The book, Art as My Therapy</option><option>A workshop</option><option>A friend</option><option>Google</option><option>Other</option>
+              </select>
+            </div>
+          </div>
+          <div class="nav-row"><button class="back" type="button" data-prev="2">Back</button><button class="btn sun" type="button" data-next="4">Continue</button></div>
+        </div>
+
+        <!-- STEP 4: REVIEW -->
+        <div class="stage" id="s4">
+          <span class="eyebrow">Step 4 of 4</span>
+          <h2>Review and confirm</h2>
+          <p>Check everything looks right, then confirm your call.</p>
+          <dl class="review" id="review"></dl>
+          <label class="consent" style="margin-top:22px"><input type="checkbox" name="consent" value="yes" id="b-consent"><span>I agree that Mery may keep these details to prepare for our call and contact me about it, as described in the <a href="../../privacy.html">privacy policy</a>. I understand this is a creative wellness call, not medical or psychological care.</span></label>
+          <p class="err" id="e4">Please tick the box to confirm.</p>
+          <p class="err" id="e-send"></p>
+          <div class="nav-row"><button class="back" type="button" data-prev="3">Back</button><button class="btn sun" type="submit" id="confirm">Confirm my call</button></div>
+        </div>
+      </form>
+
+      <!-- DONE -->
+      <div class="stage" id="s5">
+        <span class="eyebrow">You're booked</span>
+        <h2>Thank you, <span id="who"></span></h2>
+        <p>Your discovery call is confirmed for <b id="done-when"></b>.</p>
+        <div class="callout" style="margin-top:0">
+          A confirmation email is on its way to <b id="done-email"></b>, with a calendar invitation and the Google Meet link. If you don't see it in a few minutes, please check your spam folder.
+        </div>
+        <p style="margin-top:22px">Before we meet, you don't need to prepare anything. If you like: pick up a pencil, a brush or a ball of yarn, make one mark today, and date it.</p>
+        <div class="ctas" style="margin-top:26px">
+          <a class="btn" href="https://www.instagram.com/merycreativejourney/">Say hi on Instagram</a>
+          <a class="btn ghost" href="../" target="_self">Back to the page</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <img src="../mcj-logo.png" alt="Mery Creative Journey logo" width="70" height="70">
+    <div><p><a href="mailto:merycreativejourney@gmail.com">merycreativejourney@gmail.com</a> · <a href="https://paintingsuae.com/">paintingsuae.com</a></p></div>
+    <div class="soc"><a href="https://www.instagram.com/merycreativejourney/">Instagram</a><a href="https://www.tiktok.com/@merycreativejourney">TikTok</a></div>
+    <p class="fine">A creative and spiritual wellness offering, not a substitute for medical or psychological care. · <a href="../../privacy.html">Privacy</a> · © 2026 Mery Zakkak</p>
+  </div>
+</footer>
+
+<script src="../../analytics.js"></script>
+<script src="../dc.js"></script>
+</body>
+</html>
