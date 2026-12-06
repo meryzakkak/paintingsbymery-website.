@@ -87,9 +87,7 @@ footer a{color:inherit}
 </header>
 
 <main class="wrap cardwrap">
-<form id="f" name="nyny-feedback" method="POST" action="/feedback/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
-  <input type="hidden" name="form-name" value="nyny-feedback">
-  <p class="hide"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<form id="f" name="nyny-feedback">
 
   <h2 style="font-size:32px;margin-bottom:6px">Your reflections</h2>
   <p class="note" style="margin-bottom:28px">Questions marked <span class="req">*</span> are needed. Everything else is optional.</p>
@@ -175,19 +173,21 @@ footer a{color:inherit}
   </fieldset>
 
   <div class="submit">
-    <button type="submit" class="primary" id="go">Send my feedback</button>
+    <button type="submit" class="primary" id="go">Review and send</button>
   </div>
   <p class="fail" id="fail">Sorry, that didn't go through. Please check your connection and press Send again. If it still doesn't work, message Mery on Instagram at @MeryCreativeJourney or email merycreativejourney@gmail.com.</p>
 </form>
 
 <div class="done" id="done" aria-live="polite">
   <h2>Thank you, <span id="who"></span></h2>
-  <p>Your feedback has reached Mery. She reads every word.</p>
-  <p>Keep your vision board where you'll see it every day, and come back to it whenever you need a reminder of what you chose.</p>
-  <div class="row" style="justify-content:center;margin-top:20px">
-    <a class="btn primary" href="https://www.instagram.com/merycreativejourney/" target="_blank" rel="noopener">Follow @MeryCreativeJourney</a>
-    <a class="btn ghost" href="/">Visit paintingsuae.com</a>
+  <p>One last step: tap <b>Send by email</b>. Your mail app opens with your answers filled in, then just press send.</p>
+  <pre id="summary" style="white-space:pre-wrap;text-align:left;font:15px/1.55 Karla,system-ui,sans-serif;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;margin:18px 0;max-height:300px;overflow:auto"></pre>
+  <div class="row" style="justify-content:center">
+    <a class="btn primary" id="mail" href="#">Send by email</a>
+    <button type="button" class="ghost" id="copy">Copy my answers</button>
+    <button type="button" class="ghost" id="edit">Edit answers</button>
   </div>
+  <p class="note" style="margin-top:14px">If the email button doesn't open anything, copy your answers and send them to merycreativejourney@gmail.com or to @MeryCreativeJourney on Instagram.</p>
 </div>
 </main>
 
@@ -210,29 +210,32 @@ f.addEventListener('input',save);f.addEventListener('change',save);
 
 const nameEl=document.getElementById('name'),qn=document.getElementById('q-name');
 nameEl.addEventListener('input',()=>qn.classList.remove('bad'));
-f.addEventListener('submit',async e=>{
+f.addEventListener('submit',e=>{
   e.preventDefault();
   const name=nameEl.value.trim();
   if(!name){qn.classList.add('bad');nameEl.focus();return}
   const fd=new FormData(f);
-  const body=new URLSearchParams();
-  const multi=fd.getAll('interested_in');
-  for(const [k,v] of fd.entries()){if(k!=='interested_in')body.append(k,v)}
-  body.append('interested_in',multi.join(', '));
-  const btn=document.getElementById('go'),fail=document.getElementById('fail');
-  btn.disabled=true;btn.textContent='Sending…';fail.classList.remove('show');
-  try{
-    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
-    if(!r.ok)throw new Error(r.status);
-    try{localStorage.removeItem(KEY)}catch(e){}
-    document.getElementById('who').textContent=name.split(' ')[0];
-    f.style.display='none';
-    const done=document.getElementById('done');done.classList.add('show');
-    done.scrollIntoView({behavior:'smooth',block:'start'});
-  }catch(err){
-    fail.classList.add('show');btn.disabled=false;btn.textContent='Send my feedback';
-  }
+  const get=k=>(fd.get(k)||'').toString().trim();
+  const L=['New Year, New You (5 Dec) - workshop feedback','','Name: '+name];
+  if(get('rating'))L.push('Overall: '+get('rating')+' / 5');
+  if(get('stayed_with_me'))L.push('Stayed with me most: '+get('stayed_with_me'));
+  if(get('enjoyed_most'))L.push('','What I enjoyed most:',get('enjoyed_most'));
+  if(get('bringing_into_daily_life'))L.push('','What I will bring into daily life:',get('bringing_into_daily_life'));
+  if(get('even_better'))L.push('','What would make it even better:',get('even_better'));
+  if(get('would_recommend'))L.push('','Would recommend: '+get('would_recommend'));
+  const multi=fd.getAll('interested_in');if(multi.length)L.push('Interested in: '+multi.join(', '));
+  if(get('message_to_mery'))L.push('','My message to Mery:',get('message_to_mery'));
+  if(get('may_share'))L.push('','Sharing my words: '+get('may_share'));
+  const text=L.join('\n');
+  document.getElementById('summary').textContent=text;
+  document.getElementById('who').textContent=name.split(' ')[0];
+  document.getElementById('mail').href='mailto:merycreativejourney@gmail.com?subject='+encodeURIComponent('Workshop feedback from '+name)+'&body='+encodeURIComponent(text);
+  document.getElementById('copy').onclick=async ev=>{const b=ev.currentTarget;try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch(x){b.textContent='Select the text above to copy'}setTimeout(()=>b.textContent='Copy my answers',2500)};
+  f.style.display='none';
+  const done=document.getElementById('done');done.classList.add('show');
+  done.scrollIntoView({behavior:'smooth',block:'start'});
 });
+document.getElementById('edit').addEventListener('click',()=>{document.getElementById('done').classList.remove('show');f.style.display='';f.scrollIntoView({behavior:'smooth'})});
 }
 </script>
 </body>
