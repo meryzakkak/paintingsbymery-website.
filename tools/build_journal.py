@@ -6,6 +6,11 @@ Articles live in tools/journal/*.md (front matter + Markdown). To add one, drop 
 Then run tools/build_painting_pages.py if the header/footer changed (it copies them from gallery.html).
 The script writes journal/index.html, journal/<slug>/index.html, ar/index.html and updates
 sitemap.xml and llms.txt.
+
+Arabic articles: front matter `lang: ar` -> built at /ar/journal/<slug>/ and listed on /ar/.
+Pairs: `pair: <slug of the other language>` on both files links them with hreflang.
+Scheduling: a post whose `date` is after today (Abu Dhabi time) is skipped, so it can be
+committed early and goes live when the build is run on or after its date.
 """
 import datetime, glob, html, json, os, re
 import markdown
@@ -82,27 +87,69 @@ def shell(lang, title, desc, url, image, image_alt, ld, main, og_type='website',
 def nice_date(d): return datetime.date.fromisoformat(d).strftime('%-d %B %Y')
 
 # ---------------- articles ----------------
-posts = []
+TODAY_AD = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=4)).date().isoformat()  # Abu Dhabi
+allposts = []
 for path in sorted(glob.glob(os.path.join(ROOT, 'tools/journal/*.md')), reverse=True):
     meta, body = front(path)
+    if meta['date'] > TODAY_AD:
+        print('scheduled, not built yet:', meta['slug'], meta['date']); continue
+    meta.setdefault('lang', 'en')
     meta['html'] = markdown.markdown(body, extensions=['sane_lists'])
-    meta['url'] = f"{BASE}/journal/{meta['slug']}/"
-    posts.append(meta)
-posts.sort(key=lambda p: p['date'], reverse=True)
+    meta['path'] = f"/ar/journal/{meta['slug']}/" if meta['lang'] == 'ar' else f"/journal/{meta['slug']}/"
+    meta['url'] = BASE + meta['path']
+    allposts.append(meta)
+allposts.sort(key=lambda p: p['date'], reverse=True)
+BYSLUG = {p['slug']: p for p in allposts}
+posts = [p for p in allposts if p['lang'] == 'en']
+ar_posts = [p for p in allposts if p['lang'] == 'ar']
+
+def pair_head(p):
+    q = BYSLUG.get(p.get('pair', ''))
+    if not q: return ''
+    en, ar = (p, q) if p['lang'] == 'en' else (q, p)
+    return (f'<link rel="alternate" hreflang="en" href="{en["url"]}">\n'
+            f'<link rel="alternate" hreflang="ar" href="{ar["url"]}">\n'
+            f'<link rel="alternate" hreflang="x-default" href="{en["url"]}">')
+
+def nice_date_ar(d):
+    m = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر']
+    x = datetime.date.fromisoformat(d); return f'{x.day} {m[x.month-1]} {x.year}'
 
 AUTHOR = {'@type': 'Person', '@id': f'{BASE}/#mery', 'name': 'Mery Zakkak', 'url': f'{BASE}/'}
-for i, p in enumerate(posts):
-    others = [q for q in posts if q is not p][:3]
+for i, p in enumerate(allposts):
+    others = [q for q in allposts if q is not p and q['lang'] == p['lang']][:3]
     ld = {'@context': 'https://schema.org', '@graph': [
         {'@type': 'BlogPosting', '@id': p['url'] + '#article', 'headline': p['title'], 'description': p['description'],
          'image': f"{BASE}/{p['image']}", 'datePublished': p['date'], 'dateModified': p.get('updated', p['date']),
-         'author': AUTHOR, 'publisher': AUTHOR, 'mainEntityOfPage': p['url'], 'inLanguage': 'en',
+         'author': AUTHOR, 'publisher': AUTHOR, 'mainEntityOfPage': p['url'], 'inLanguage': p['lang'],
          'isPartOf': {'@type': 'Blog', 'name': 'Journal by Mery Zakkak', 'url': f'{BASE}/journal/'}},
         {'@type': 'BreadcrumbList', 'itemListElement': [
             {'@type': 'ListItem', 'position': 1, 'name': 'Home', 'item': f'{BASE}/'},
             {'@type': 'ListItem', 'position': 2, 'name': 'Journal', 'item': f'{BASE}/journal/'},
             {'@type': 'ListItem', 'position': 3, 'name': p['title'], 'item': p['url']}]}]}
-    more = ''.join(f'<a class="j-more" href="/journal/{q["slug"]}/"><span>{esc(nice_date(q["date"]))}</span>{esc(q["title"])}</a>' for q in others)
+    pq = BYSLUG.get(p.get('pair', ''))
+    if p['lang'] == 'ar':
+        ld['@graph'][1]['itemListElement'] = [
+            {'@type': 'ListItem', 'position': 1, 'name': 'بالعربية', 'item': f'{BASE}/ar/'},
+            {'@type': 'ListItem', 'position': 2, 'name': p['title'], 'item': p['url']}]
+        more = ''.join(f'<a class="j-more" href="{q["path"]}"><span>{esc(nice_date_ar(q["date"]))}</span>{esc(q["title"])}</a>' for q in others)
+        main = f'''<main class="article" dir="rtl" lang="ar">
+  <div class="wrap narrow">
+    <nav class="crumbs" aria-label="مسار التنقل"><a href="/ar/">بالعربية</a> / <span>{esc(p['title'])}</span></nav>
+    <div class="eyebrow">المدونة · {esc(nice_date_ar(p['date']))}</div>
+    <h1>{esc(p['title'])}</h1>
+    <p class="lede">{esc(p['description'])}</p>
+    <figure class="a-hero"><img src="/{p['image']}" alt="{esc(p['image_alt'])}"></figure>
+    <div class="a-body">
+{p['html']}
+    </div>
+    <div class="a-author"><img src="/logo.png" alt=""><p><b>ماري زكاك</b> رسّامة ومرشدة إبداعية ومُيسّرة ورش فنية في أبوظبي. انتقلت من لبنان إلى الإمارات عام 2018. <a href="/ar/">المزيد عن ماري</a>{f' · <a href="{pq["path"]}" lang="en" dir="ltr">Read in English</a>' if pq else ''}</p></div>
+    {'<div class="a-next"><h2>المزيد من <em>المدونة</em></h2>' + more + '</div>' if more else ''}
+  </div>
+</main>'''
+        wr(f"ar/journal/{p['slug']}/index.html", shell('ar', p['seo_title'], p['description'], p['url'], p['image'], p['image_alt'], ld, main, 'article', pair_head(p)))
+        continue
+    more = ''.join(f'<a class="j-more" href="{q["path"]}"><span>{esc(nice_date(q["date"]))}</span>{esc(q["title"])}</a>' for q in others)
     main = f'''<main class="article">
   <div class="wrap narrow">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/journal/">Journal</a> / <span>{esc(p['title'])}</span></nav>
@@ -113,11 +160,11 @@ for i, p in enumerate(posts):
     <div class="a-body">
 {p['html']}
     </div>
-    <div class="a-author"><img src="/logo.png" alt=""><p><b>Mery Zakkak</b> is a painter, creative mentor and art workshop facilitator based in Abu Dhabi. She moved from Lebanon to the UAE in 2018 and holds a Training Diploma in Art Therapy. <a href="/">More about Mery</a></p></div>
+    <div class="a-author"><img src="/logo.png" alt=""><p><b>Mery Zakkak</b> is a painter, creative mentor and art workshop facilitator based in Abu Dhabi. She moved from Lebanon to the UAE in 2018 and holds a Training Diploma in Art Therapy. <a href="/">More about Mery</a>{f' · <a href="{pq["path"]}" lang="ar" dir="rtl">اقرأ بالعربية</a>' if pq else ''}</p></div>
     {'<div class="a-next"><h2>More from the <em>Journal</em></h2>' + more + '</div>' if more else ''}
   </div>
 </main>'''
-    wr(f"journal/{p['slug']}/index.html", shell('en', p['seo_title'], p['description'], p['url'], p['image'], p['image_alt'], ld, main, 'article'))
+    wr(f"journal/{p['slug']}/index.html", shell('en', p['seo_title'], p['description'], p['url'], p['image'], p['image_alt'], ld, main, 'article', pair_head(p)))
 
 # ---------------- journal index ----------------
 cards = ''.join(f'''<a class="j-card" href="/journal/{p['slug']}/">
@@ -134,14 +181,14 @@ main = f'''<main class="journal">
   <section class="page-head"><div class="wrap">
     <div class="eyebrow">Journal</div>
     <h1>Notes from the <em>studio</em></h1>
-    <p>Practical guides and stories from Mery Zakkak's studio in Abu Dhabi: buying and living with original art, art as therapy, workshops, and the stories behind the paintings.</p>
+    <p>Practical guides and stories from Mery Zakkak's studio in Abu Dhabi: buying and living with original art, art as a reflective practice, workshops, and the stories behind the paintings.</p>
   </div></section>
   <div class="wrap"><div class="j-grid">
     {cards}
   </div></div>
 </main>'''
-wr('journal/index.html', shell('en', 'Journal: Art, Painting and Art Therapy in Abu Dhabi | Mery Zakkak',
-   "Guides and stories from painter Mery Zakkak's studio in Abu Dhabi: buying original art, art as therapy, workshops and the stories behind the paintings.",
+wr('journal/index.html', shell('en', 'Journal: Art, Painting and Workshops in Abu Dhabi | Mery Zakkak',
+   "Guides and stories from painter Mery Zakkak's studio in Abu Dhabi: buying original art, art as a reflective practice, workshops and the stories behind the paintings.",
    f'{BASE}/journal/', posts[0]['image'], posts[0]['image_alt'], ld, main))
 
 # ---------------- Arabic page ----------------
@@ -154,6 +201,9 @@ ld = {'@context': 'https://schema.org', '@graph': [
     {'@type': 'WebPage', '@id': f'{BASE}/ar/#page', 'url': f'{BASE}/ar/', 'name': meta['seo_title'], 'description': meta['description'], 'inLanguage': 'ar',
      'about': {'@id': f'{BASE}/#mery'}},
     {'@type': 'FAQPage', 'inLanguage': 'ar', 'mainEntity': [{'@type': 'Question', 'name': q, 'acceptedAnswer': {'@type': 'Answer', 'text': a.strip()}} for q, a in faq]}]}
+ar_list = ('<section id="ar-journal"><div class="wrap narrow"><h2>من <em>المدونة</em></h2>' +
+           ''.join(f'<a class="j-more" href="{q["path"]}"><span>{esc(nice_date_ar(q["date"]))}</span>{esc(q["title"])}</a>' for q in ar_posts) +
+           '</div></section>') if ar_posts else ''
 main = f'''<main class="ar-page" dir="rtl" lang="ar">
   <section class="page-head"><div class="wrap narrow">
     <div class="eyebrow">بالعربية</div>
@@ -161,6 +211,7 @@ main = f'''<main class="ar-page" dir="rtl" lang="ar">
     {intro_html}
     <p class="ar-cta"><a class="btn btn-ink" href="/gallery.html">تصفّح اللوحات</a> <a class="btn" href="https://wa.me/971563380577" target="_blank" rel="noopener">راسليني على واتساب</a> <a class="ar-en" href="/" lang="en" dir="ltr">English</a></p>
   </div></section>
+{ar_list}
   <section id="faq"><div class="wrap narrow">
     <h2>أسئلة <em>شائعة</em></h2>
     <div class="faq-list">
@@ -173,10 +224,12 @@ wr('ar/index.html', shell('ar', meta['seo_title'], meta['description'], f'{BASE}
 # ---------------- sitemap ----------------
 sm = rd('sitemap.xml')
 sm = re.sub(r'\s*<url><loc>https://paintingsuae\.com/(journal|ar)/[^<]*</loc>.*?</url>', '', sm)
+# (ar/journal/ URLs start with /ar/ so the line above removes them too)
 today = datetime.date.today().isoformat()
 add = f'\n  <url><loc>{BASE}/journal/</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>'
 add += ''.join(f'\n  <url><loc>{p["url"]}</loc><lastmod>{p.get("updated", p["date"])}</lastmod><priority>0.7</priority></url>' for p in posts)
 add += f'\n  <url><loc>{BASE}/ar/</loc><lastmod>{today}</lastmod><priority>0.7</priority></url>'
+add += ''.join(f'\n  <url><loc>{p["url"]}</loc><lastmod>{p.get("updated", p["date"])}</lastmod><priority>0.6</priority></url>' for p in ar_posts)
 sm = sm.replace('\n</urlset>', add + '\n</urlset>')
 wr('sitemap.xml', sm)
 
@@ -184,7 +237,9 @@ wr('sitemap.xml', sm)
 lt = rd('llms.txt')
 lt = re.sub(r'\n## Journal\n.*?(?=\n## |\Z)', '\n', lt, flags=re.S)
 block = '\n## Journal\n' + '\n'.join(f'- [{p["title"]}]({p["url"]}) ({p["date"]}): {p["description"]}' for p in posts) + \
-        f'\n- [Arabic page / بالعربية]({BASE}/ar/): introduction and the questions above in Arabic (name in Arabic: ماري زكاك).\n'
+        f'\n- [Arabic page / بالعربية]({BASE}/ar/): introduction and the questions above in Arabic (name in Arabic: ماري زكاك).' + \
+        ''.join(f'\n- [{p["title"]}]({p["url"]}) ({p["date"]}, Arabic)' for p in ar_posts) + '\n'
 lt = lt.replace('\n## Questions', block + '\n## Questions', 1)
+lt = re.sub(r'\n{3,}', '\n\n', lt)
 wr('llms.txt', lt)
 print('journal:', len(posts), 'articles; arabic FAQ:', len(faq))
