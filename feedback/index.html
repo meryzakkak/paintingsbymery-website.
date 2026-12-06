@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Year, New You feedback · Paintings by Mery</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Feedback form for guests of the New Year, New You vision board workshop with Mery Zakkak.">
+<meta property="og:title" content="Thank you for creating with me">
+<meta property="og:description" content="Share how the New Year, New You workshop felt for you. It takes about 3 minutes.">
+<meta property="og:image" content="https://paintingsuae.com/new-year-new-you/share.jpg">
+<link rel="icon" href="/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;1,9..144,600&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="/analytics.js" async></script>
+<style>
+:root{color-scheme:light dark;--bg:#fbfaf6;--card:#ffffff;--ink:#1f2540;--soft:#5a5f78;--line:#e3e1d8;--gold:#eec400;--goldink:#8a6d00;--navy:#1f2540}
+@media (prefers-color-scheme:dark){:root{--bg:#14172a;--card:#1d2138;--ink:#eef0f7;--soft:#aeb3c8;--line:#33385a;--goldink:#eec400}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Karla,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.serif{font-family:Fraunces,Georgia,serif;font-style:italic;font-weight:600;line-height:1.08;text-wrap:balance;margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.letter{background:var(--navy);color:#f3f1ea;padding:clamp(36px,6vw,72px) 0 clamp(56px,8vw,96px)}
+.letter h1{font-size:clamp(34px,6vw,52px);color:#fff}
+.letter .kicker{color:var(--gold);font-weight:700;margin:0 0 12px;font-size:15px}
+.letter .rule{width:72px;height:4px;background:var(--gold);margin:22px 0 24px;border:0}
+.letter p{margin:0 0 14px;max-width:62ch}
+.letter .sign{font-family:Fraunces,Georgia,serif;font-style:italic;font-size:22px;color:var(--gold);margin-top:22px}
+
+.cardwrap{margin-top:-44px;position:relative}
+form,.done{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4vw,40px);box-shadow:0 18px 40px -24px rgba(20,23,42,.45)}
+.q{margin:0 0 28px;border:0;padding:0}
+.q>label,.q>legend{display:block;font-weight:700;margin-bottom:8px;padding:0;font-size:17px}
+.hint{display:block;color:var(--soft);font-weight:400;font-size:15px;margin-top:2px}
+.req{color:var(--goldink)}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:12px 14px;min-height:48px}
+textarea{min-height:104px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.chip input:focus-visible+span,.heart input:focus-visible+span,button:focus-visible,a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.chip{position:relative}
+.chip input,.heart input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.chip span{display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--bg);cursor:pointer;transition:background .15s,border-color .15s}
+.chip input:checked+span{background:var(--gold);border-color:var(--gold);color:#1f2540;font-weight:700}
+.hearts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.heart{position:relative}
+.heart span{display:grid;place-items:center;width:48px;height:48px;border-radius:12px;cursor:pointer}
+.heart svg{width:32px;height:32px;fill:none;stroke:var(--soft);stroke-width:1.8;transition:fill .15s,stroke .15s,transform .15s}
+.heart.on svg{fill:var(--gold);stroke:var(--gold)}
+.heart input:checked+span svg{transform:scale(1.12)}
+.ratelabel{color:var(--soft);font-size:15px;margin-left:8px}
+.err{color:#c2410c;font-size:15px;margin-top:6px;display:none}
+.q.bad .err{display:block}
+.q.bad input[type=text]{border-color:#c2410c}
+.hide{position:absolute;left:-9999px}
+.submit{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+button,a.btn{font:inherit;font-weight:700;font-size:16px;min-height:48px;padding:12px 24px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.primary{background:var(--gold);color:#1f2540}
+.primary:hover{filter:brightness(1.05)}
+.primary[disabled]{opacity:.6;cursor:wait}
+.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.note{color:var(--soft);font-size:15px;margin:0}
+.fail{display:none;color:#c2410c;font-size:15px;margin-top:12px}
+.fail.show{display:block}
+.done{display:none;text-align:center}
+.done.show{display:block}
+.done h2{font-size:clamp(30px,5vw,40px);margin-bottom:12px}
+.done p{max-width:52ch;margin:0 auto 14px}
+footer{text-align:center;color:var(--soft);font-size:15px;padding:48px 16px 56px}
+footer .serif{font-size:22px;color:var(--ink);margin-bottom:6px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+
+<header class="letter">
+  <div class="wrap">
+    <p class="kicker">New Year, New You · A Vision Board Journey · Saturday 5 December</p>
+    <h1>Thank you for creating with me</h1>
+    <hr class="rule">
+    <p>Thank you for giving yourself a Saturday morning to slow down, breathe, and think about the year you want to live. Walking through Inspire, Imagine, Create and Evolve together, and watching each vision board take shape, meant a great deal to me.</p>
+    <p>Your board isn't just something to hang on the wall. It's a reminder of what you chose for yourself. Keep it where you'll see it every day.</p>
+    <p>I'd love to hear how the morning felt for you. Your honest words help me shape the next workshop, and every answer is read by me personally. It takes about three minutes.</p>
+    <p class="sign">With love, Mery</p>
+  </div>
+</header>
+
+<main class="wrap cardwrap">
+<form id="f" name="nyny-feedback" method="POST" action="/feedback/thank-you/" data-netlify="true" netlify-honeypot="bot-field">
+  <input type="hidden" name="form-name" value="nyny-feedback">
+  <p class="hide"><label>Leave this empty: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+
+  <h2 style="font-size:32px;margin-bottom:6px">Your reflections</h2>
+  <p class="note" style="margin-bottom:28px">Questions marked <span class="req">*</span> are needed. Everything else is optional.</p>
+
+  <div class="q" id="q-name">
+    <label for="name">Your name <span class="req">*</span></label>
+    <input type="text" id="name" name="name" autocomplete="name" required>
+    <p class="err">Please add your name so Mery knows who this is from.</p>
+  </div>
+
+  <fieldset class="q">
+    <legend>How did the morning feel overall?</legend>
+    <div class="hearts" id="hearts">
+      <label class="heart" title="Not for me"><input type="radio" name="rating" value="1 - Not for me" aria-label="1 of 5, Not for me"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#h"/></svg></span></label>
+      <label class="heart" title="It was okay"><input type="radio" name="rating" value="2 - It was okay" aria-label="2 of 5, It was okay"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#h"/></svg></span></label>
+      <label class="heart" title="Good"><input type="radio" name="rating" value="3 - Good" aria-label="3 of 5, Good"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#h"/></svg></span></label>
+      <label class="heart" title="Really lovely"><input type="radio" name="rating" value="4 - Really lovely" aria-label="4 of 5, Really lovely"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#h"/></svg></span></label>
+      <label class="heart" title="Wonderful"><input type="radio" name="rating" value="5 - Wonderful" aria-label="5 of 5, Wonderful"><span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#h"/></svg></span></label>
+      <span class="ratelabel" id="ratelabel"></span>
+    </div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><path id="h" d="M12 20.5s-7.5-4.6-9.3-9.4C1.4 7.6 3.6 4 7.2 4c2 0 3.6 1.1 4.8 2.8C13.2 5.1 14.8 4 16.8 4c3.6 0 5.8 3.6 4.5 7.1-1.8 4.8-9.3 9.4-9.3 9.4z"/></defs></svg>
+  </fieldset>
+
+  <fieldset class="q">
+    <legend>Which part stayed with you most?</legend>
+    <div class="row">
+      <label class="chip"><input type="radio" name="stayed_with_me" value="Inspire: grounding and breathwork"><span>Inspire: grounding and breathwork</span></label>
+      <label class="chip"><input type="radio" name="stayed_with_me" value="Imagine: guided prompts"><span>Imagine: guided prompts</span></label>
+      <label class="chip"><input type="radio" name="stayed_with_me" value="Create: making the board"><span>Create: making the board</span></label>
+      <label class="chip"><input type="radio" name="stayed_with_me" value="Evolve: bringing it into daily life"><span>Evolve: bringing it into daily life</span></label>
+    </div>
+  </fieldset>
+
+  <div class="q">
+    <label for="loved">What did you enjoy most about the workshop?</label>
+    <textarea id="loved" name="enjoyed_most"></textarea>
+  </div>
+
+  <div class="q">
+    <label for="carry">One thing from your vision board you'll bring into your daily life<span class="hint">A word, an image, a small habit, whatever came to you.</span></label>
+    <textarea id="carry" name="bringing_into_daily_life"></textarea>
+  </div>
+
+  <div class="q">
+    <label for="better">What would make the next workshop even better?</label>
+    <textarea id="better" name="even_better"></textarea>
+  </div>
+
+  <fieldset class="q">
+    <legend>Would you recommend this workshop to a friend?</legend>
+    <div class="row">
+      <label class="chip"><input type="radio" name="would_recommend" value="Yes, definitely"><span>Yes, definitely</span></label>
+      <label class="chip"><input type="radio" name="would_recommend" value="Maybe"><span>Maybe</span></label>
+      <label class="chip"><input type="radio" name="would_recommend" value="Not really"><span>Not really</span></label>
+    </div>
+  </fieldset>
+
+  <fieldset class="q">
+    <legend>What would you like to hear about next?<span class="hint">Choose any.</span></legend>
+    <div class="row">
+      <label class="chip"><input type="checkbox" name="interested_in" value="Artist Date"><span>Artist Date</span></label>
+      <label class="chip"><input type="checkbox" name="interested_in" value="2 hours of slowing down"><span>2 hours of slowing down</span></label>
+      <label class="chip"><input type="checkbox" name="interested_in" value="One-on-one art expression: 6-week programme"><span>One-on-one art expression: 6-week programme</span></label>
+      <label class="chip"><input type="checkbox" name="interested_in" value="A private one-to-one session"><span>A private one-to-one session</span></label>
+      <label class="chip"><input type="checkbox" name="interested_in" value="The next group workshop"><span>The next group workshop</span></label>
+      <label class="chip"><input type="checkbox" name="interested_in" value="Crochet Beginner Workshop"><span>Crochet Beginner Workshop</span></label>
+      <label class="chip"><input type="checkbox" name="interested_in" value="The 90-day creative workbook"><span>The 90-day creative workbook</span></label>
+      <label class="chip"><input type="checkbox" name="interested_in" value="Joining the WhatsApp community"><span>Joining the WhatsApp community</span></label>
+    </div>
+  </fieldset>
+
+  <div class="q">
+    <label for="msg">Your message to Mery<span class="hint">Anything you'd like to say, about the morning or about your journey.</span></label>
+    <textarea id="msg" name="message_to_mery"></textarea>
+  </div>
+
+  <fieldset class="q">
+    <legend>May Mery share your words (with your first name only) on her website or Instagram?</legend>
+    <div class="row">
+      <label class="chip"><input type="radio" name="may_share" value="Yes, happily"><span>Yes, happily</span></label>
+      <label class="chip"><input type="radio" name="may_share" value="Please keep it private"><span>Please keep it private</span></label>
+    </div>
+  </fieldset>
+
+  <div class="submit">
+    <button type="submit" class="primary" id="go">Send my feedback</button>
+  </div>
+  <p class="fail" id="fail">Sorry, that didn't go through. Please check your connection and press Send again. If it still doesn't work, message Mery on Instagram at @MeryCreativeJourney or email merycreativejourney@gmail.com.</p>
+</form>
+
+<div class="done" id="done" aria-live="polite">
+  <h2>Thank you, <span id="who"></span></h2>
+  <p>Your feedback has reached Mery. She reads every word.</p>
+  <p>Keep your vision board where you'll see it every day, and come back to it whenever you need a reminder of what you chose.</p>
+  <div class="row" style="justify-content:center;margin-top:20px">
+    <a class="btn primary" href="https://www.instagram.com/merycreativejourney/" target="_blank" rel="noopener">Follow @MeryCreativeJourney</a>
+    <a class="btn ghost" href="/">Visit paintingsuae.com</a>
+  </div>
+</div>
+</main>
+
+<footer>
+  <p class="serif">"When you lose track of your purpose, remember that every day's purpose is to be happy."</p>
+  <p>Mery · <a href="https://www.instagram.com/merycreativejourney/">MeryCreativeJourney</a> · <a href="/">paintingsuae.com</a></p>
+</footer>
+
+<script>
+{
+const words=['','Not for me','It was okay','Good','Really lovely','Wonderful'];
+const paint=v=>{document.querySelectorAll('.heart').forEach((h,i)=>h.classList.toggle('on',i<v));document.getElementById('ratelabel').textContent=v?words[v]:''};
+document.getElementById('hearts').addEventListener('change',e=>paint(parseInt(e.target.value,10)));
+
+const f=document.getElementById('f');
+const KEY='nyny-feedback-draft';
+const save=()=>{try{const d={};for(const el of f.elements){if(!el.name||el.name==='bot-field'||el.name==='form-name')continue;if(el.type==='radio'||el.type==='checkbox')d[el.name+'|'+el.value]=el.checked;else d[el.name]=el.value}localStorage.setItem(KEY,JSON.stringify(d))}catch(e){}};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){for(const el of f.elements){if(!el.name)continue;if(el.type==='radio'||el.type==='checkbox'){if(d[el.name+'|'+el.value])el.checked=true}else if(el.name in d&&el.type!=='hidden')el.value=d[el.name]}const r=f.querySelector('input[name=rating]:checked');if(r)paint(parseInt(r.value,10))}}catch(e){}
+f.addEventListener('input',save);f.addEventListener('change',save);
+
+const nameEl=document.getElementById('name'),qn=document.getElementById('q-name');
+nameEl.addEventListener('input',()=>qn.classList.remove('bad'));
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=nameEl.value.trim();
+  if(!name){qn.classList.add('bad');nameEl.focus();return}
+  const fd=new FormData(f);
+  const body=new URLSearchParams();
+  const multi=fd.getAll('interested_in');
+  for(const [k,v] of fd.entries()){if(k!=='interested_in')body.append(k,v)}
+  body.append('interested_in',multi.join(', '));
+  const btn=document.getElementById('go'),fail=document.getElementById('fail');
+  btn.disabled=true;btn.textContent='Sending…';fail.classList.remove('show');
+  try{
+    const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
+    if(!r.ok)throw new Error(r.status);
+    try{localStorage.removeItem(KEY)}catch(e){}
+    document.getElementById('who').textContent=name.split(' ')[0];
+    f.style.display='none';
+    const done=document.getElementById('done');done.classList.add('show');
+    done.scrollIntoView({behavior:'smooth',block:'start'});
+  }catch(err){
+    fail.classList.add('show');btn.disabled=false;btn.textContent='Send my feedback';
+  }
+});
+}
+</script>
+</body>
+</html>
