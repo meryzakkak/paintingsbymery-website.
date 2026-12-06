@@ -2,6 +2,23 @@
    - Google Analytics 4: visitor numbers, countries, sources, pages
    - Microsoft Clarity: heatmaps and session recordings
    - Contact clicks (WhatsApp, email, Instagram) sent to GA4 as events */
+/* Links to other pages open in a new tab (Mery, 6 Dec 2026).
+   In-page jumps (#...), email/phone links, downloads and links that the
+   page's own scripts already handle (pop-ups etc.) keep working as before. */
+document.addEventListener('click', function (e) {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a || a.target || a.hasAttribute('download')) return;
+  var raw = a.getAttribute('href') || '';
+  if (raw.charAt(0) === '#' || /^(mailto:|tel:|sms:|javascript:)/i.test(raw)) return;
+  var u;
+  try { u = new URL(a.href, location.href); } catch (x) { return; }
+  if (!/^https?:$/.test(u.protocol)) return;
+  if (u.origin === location.origin && u.pathname === location.pathname && u.search === location.search) return;
+  e.preventDefault();
+  window.open(u.href, '_blank', 'noopener');
+});
+
 (function () {
   var GA_ID = 'G-K810WYDM3G';
   var CLARITY_ID = 'zbx8hebaab';
