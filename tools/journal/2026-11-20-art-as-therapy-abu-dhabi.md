@@ -1,7 +1,7 @@
 ---
 slug: art-as-therapy-abu-dhabi
-title: "Art as therapy in Abu Dhabi: what a creative art session is like"
-seo_title: "Art as Therapy in Abu Dhabi: What a Creative Art Session Is Like"
+title: "Art as a reflective practice in Abu Dhabi: what a creative art session is like"
+seo_title: "Art as a Reflective Practice in Abu Dhabi: What a Creative Art Session Is Like"
 description: No art skills needed. Painter Mery Zakkak explains what happens in her creative art expression sessions in Abu Dhabi and online, and who they are for.
 date: 2026-11-20
 image: new-year-new-you/share.jpg
@@ -32,7 +32,9 @@ You can start whenever you are ready.
 
 ### Is this art therapy?
 
-I hold a Training Diploma in Art Therapy (2025) from Albyan Institute Education Support Services in Abu Dhabi. My sessions use art as a reflective, therapeutic practice. They are not a replacement for medical or psychological care: if you are going through something serious, please also speak to a qualified mental health professional.
+No. I am not a therapist, and my sessions are not therapy. My sessions use art as a reflective, therapeutic practice: a calm space to slow down, express what you feel through colour and reflect on it.
+
+I hold a Training Diploma in Art Therapy (2025) from Albyan Institute Education Support Services in Abu Dhabi, and it shapes how I guide each session. The sessions are not a replacement for medical or psychological care: if you are going through something serious, please speak to a qualified mental health professional.
 
 ### For groups and teams
 
