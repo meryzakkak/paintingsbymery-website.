@@ -47,6 +47,7 @@ h1 em,h2 em{color:var(--navy);font-style:italic;background:linear-gradient(trans
 .top .wrap{display:flex;align-items:center;gap:22px;height:76px}
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none}
 .brand img{width:50px;height:50px}
+.brand-name{font:600 1.3rem/1 var(--serif);font-style:italic;color:var(--aqua);white-space:nowrap;letter-spacing:-.005em}
 .brand b{font:600 1.15rem/1 var(--serif);font-style:italic;color:var(--navy);display:block}
 .brand small{font:600 .66rem/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--sun-deep);display:block;margin-top:5px}
 .nav{display:flex;gap:22px;margin-left:auto}
@@ -54,7 +55,7 @@ h1 em,h2 em{color:var(--navy);font-style:italic;background:linear-gradient(trans
 .nav a:hover{color:var(--teal)}
 .top .btn{margin-left:8px}
 @media(max-width:940px){.nav{display:none}.top .btn{margin-left:auto}}
-@media(max-width:420px){.brand b{font-size:1rem}.top .btn{padding:11px 15px;font-size:.85rem}}
+@media(max-width:420px){.hide-sm{display:none}.brand{gap:8px}.brand-name{font-size:1rem}.brand img{width:40px;height:40px}.top .wrap{gap:10px}.top .btn{padding:10px 13px;font-size:.8rem}}
 
 /* sections */
 section{padding:96px 0}
